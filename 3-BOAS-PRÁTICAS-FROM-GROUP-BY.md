@@ -3,11 +3,12 @@
 
 ***
 
-- GROUP BY pode ser usada com ou sem uma função agregada (max, sum, count, avg, ...). Para obter um melhor desempenho, não devemos utilizá-la sem uma função agregada. 
+- GROUP BY pode ser usada com ou sem uma função agregada (max, sum, count, avg, ...). Para obter um melhor desempenho, deve-se utilizá-lo com uma função agregada. 
+
+- Considere adicionar um order by para a(s) mesma(s) coluna(s) existente(s) no group by. Isso pode melhorar o desempenho.
 
 - Se existe um join na mesma instrução select que tem um group by, tente reescrever uma consulta utilizando uma subconsulta em vez de usar o join. Se for possível fazer isso, o desempenho será melhor. Se for necessário usar um join, utilize as colunas do group by com a mesma coluna da tabela em que a função está sendo usada.
 
-- Considere adicionar um order by para a(s) mesma(s) coluna(s) existente(s) no group by. Isso pode fazer com que ele tenha um melhor desempenho.
 
 ```SQL
 # Ambas as consultas retornam os mesmos resultados, porém a segunda obtém um melhor desempenho.
